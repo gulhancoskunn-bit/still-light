@@ -15,7 +15,7 @@
     function done(th, at, focus) { th.done = iso(today, at); th.doneDay = today; if (focus) { th.focus = focus; dToday.focus = (dToday.focus || 0) + focus; } star(th, focus); }
     /* today */
     [['08:00', 'Meds and water', 5, 's'], ['09:30', 'Sketches for the bakery logo', 90, 'b', 50], ['11:30', 'Reply to Dana about the invoice', 10, 's'], ['12:30', 'Lunch away from the desk', 30, 's'],
-      ['14:00', 'Call the dentist', 10, 's', 0, true], ['15:00', 'Bakery logo: color pass', 60, 'm', 25], ['17:15', 'Walk to the post office', 25, 's'], ['19:00', 'Dinner with Jo', 90, 'm', 0, true], ['21:45', 'Call Mom', 20, 's']
+      ['14:00', 'Call the dentist', 10, 's', 0, true], ['15:00', 'Bakery logo: color pass', 60, 'm', 25], ['17:15', 'Walk to the post office', 25, 's'], ['19:00', 'Dinner with Jo', 90, 'm', 0, true], ['21:00', 'Call Mom', 20, 's']
     ].forEach(function (r) {
       var th = thing(r[1], { day: today, at: r[0], mins: r[2], size: r[3], matters: !!r[5] });
       if (SL.offOf(r[0]) + Math.min(r[2], 20) <= nowOff) done(th, SL.toHM(SL.hm(r[0]) + r[2]), r[4]);

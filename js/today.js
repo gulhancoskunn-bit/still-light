@@ -11,9 +11,11 @@
       return { big: st.viewDay === 1 ? t('sky.tomorrow') : SL.dayName(vk), words: true, sub: n ? t('sky.tomorrow.some', { hours: SL.fmtHours(span), n: SL.plural(n, 'thing', 'things') }) : t('sky.tomorrow.sub', { hours: SL.fmtHours(span) }) };
     }
     if (st.scrubP != null && !st.rising) {
-      var sp = st.scrubP, d = (sp - SL.clamp(pn, 0, 1)) * span, after = (1 - sp) * span;
+      /* the big time is shown to 5 minutes, so the difference is counted from the same rounded time */
+      var sp = st.scrubP, big = Math.round(SL.clockOfP(sp) / 5) * 5, off = big - SL.clockOfP(sp), d = (sp - SL.clamp(pn, 0, 1)) * span, after = Math.max(0, (1 - sp) * span - off);
+      d = Math.abs(d) < 1 ? 0 : Math.round(d + off);
       var rel = Math.abs(d) < 1 ? t('sky.scrub.now') : d > 0 ? t('sky.scrub.from', { dur: SL.fmtDur(d) }) : t('sky.scrub.ago', { dur: SL.fmtDur(-d) });
-      return { big: SL.fmtTime(Math.round(SL.clockOfP(sp) / 5) * 5), sub: window.innerWidth < 768 || after <= 0 ? rel : rel + ' ' + t('sky.scrub.after', { dur: SL.fmtDur(after) }), here: true, num: true };
+      return { big: SL.fmtTime(big), sub: window.innerWidth < 768 || after <= 0 ? rel : rel + ' ' + t('sky.scrub.after', { dur: SL.fmtDur(after) }), here: true, num: true };
     }
     if (SL.dayPeek(k).overcast) return { big: t('sky.overcast'), words: true, sub: t('sky.overcast.sub') };
     if (pn < 0) return { big: t('sky.first'), words: true, sub: t('sky.first.sub', { time: SL.fmtTime(SL.startMin()).replace(' am', '').replace(' pm', '') }) };

@@ -3,7 +3,7 @@
   'use strict';
   var SL = window.SL = window.SL || {};
   var qs = new URLSearchParams(location.search);
-  SL.VERSION = '1.0.2';
+  SL.VERSION = '1.0.3';
   SL.q = function (k) { return qs.get(k); };
   SL.demo = qs.get('demo') === '1';
   SL.frozen = !!qs.get('now');
@@ -11,9 +11,12 @@
 
   /* ---------- strings ---------- */
   SL.t = function (k, v) {
+    if (v && v.n === 1 && SL.S[k + '1']) k += '1';
     var s = SL.S[k];
     if (s == null) { if (window.console) console.warn('missing string', k); s = k; }
     if (v) s = s.replace(/\{(\w+)\}/g, function (m, n) { return v[n] != null ? v[n] : ''; });
+    /* one light, not 1 lights */
+    if (v) s = s.replace(/(^|[^\d.,])1 (light|night|thing|hour|day)s\b/g, '$11 $2');
     return s;
   };
 

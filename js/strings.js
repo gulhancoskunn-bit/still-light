@@ -31,7 +31,7 @@
     'day.empty': 'Nothing here yet.',
     'add.today': 'Add to today', 'add.day': 'Add to {day}',
     'in': 'in {dur}', 'left': '{dur} left', 'stay': 'Stay with this', from: 'from {day}',
-    'done.count': '{n} done. They are in tonight\u2019s sky.', 'done.night': '{n} done today.',
+    'done.count1': '1 done. It is in tonight\u2019s sky.', 'done.count': '{n} done. They are in tonight\u2019s sky.', 'done.night': '{n} done today.',
     'row.done': 'Done: {title}', 'row.undo': 'Not done: {title}', 'row.more': 'More for {title}',
     'size.s': 'small', 'size.m': 'medium', 'size.b': 'big',
     'say.done': 'Done. {n} lights today.', 'say.undone': 'Not done.', 'say.rhythm': '{name}, done. {n} of the last 28 days.',
@@ -157,7 +157,7 @@
       'Money is an estimate from what you type. It is not connected to a bank.',
       'English only, for now.',
       'This is a planner, not a medical tool.',
-      'Made by digitalpaperZey. Not affiliated with Apple.'
+      'Made by digitalpaperZey. Not affiliated with Apple, Google or Microsoft.'
     ],
     'keys.title': 'Keys',
     'keys.items': [['N', 'Put something down'], ['/', 'The same'], ['1 2 3 4', 'Today, Days, Keep, Money'], ['T', 'Today'], ['F', 'Stay with what is now'], ['O', 'Overcast, and back'], ['← →', 'Move the sun 15 minutes, when it is in focus'], ['Home', 'Let the sun go back to now'], ['Space', 'Tick the row in focus'], ['Esc', 'Close'], ['?', 'This list']],

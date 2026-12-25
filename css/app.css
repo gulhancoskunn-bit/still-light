@@ -546,3 +546,6 @@ label.tbtn:focus-within { outline: 2px solid var(--ember); outline-offset: 2px; 
 }
 .dest { min-width: 44px; }
 @media (min-width: 1100px) { .wcol .wi { min-height: 44px; } }
+
+/* 1.0.3: quieter details */
+.dayword .shadow, .gnomon, .gshadow { display: none; }
