@@ -1,0 +1,44 @@
+/* Still Light · tokens */
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-var.woff2') format('woff2'); font-weight: 300 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-Italic-var.woff2') format('woff2'); font-weight: 300 600; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('../fonts/Manrope-var.woff2') format('woff2'); font-weight: 400 800; font-style: normal; font-display: swap; }
+
+@property --top { syntax: '<color>'; inherits: true; initial-value: #070C1F; }
+@property --mid { syntax: '<color>'; inherits: true; initial-value: #0E1734; }
+@property --hor { syntax: '<color>'; inherits: true; initial-value: #1A2752; }
+@property --core { syntax: '<color>'; inherits: true; initial-value: #F7934E; }
+@property --glow { syntax: '<color>'; inherits: true; initial-value: #F0803C; }
+
+:root {
+  --sheet: #F6F3EC; --sheet-2: #EFEADF; --ink: #131F44; --ink-2: #4A5477;
+  --rule: rgba(19, 31, 68, .14); --rule-2: rgba(19, 31, 68, .28);
+  --sun: #F0803C; --ember: #A94A14; --done: #596080; --lamp: #F9B36E;
+  --on-ink: #F6F3EC;
+  --top: #070C1F; --mid: #0E1734; --hor: #1A2752; --core: #F7934E; --glow: #F0803C;
+  --ink-top: #F1ECE0; --ink-mid: #F1ECE0; --ink-low: #F1ECE0;
+  --veil-top: transparent; --veil-mid: transparent; --veil-low: transparent;
+  --feel-bright: #F2B45A; --feel-fair: #E9DFC8; --feel-hazy: #9FB0C2; --feel-heavy: #4A5683;
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-press: 120ms; --t-state: 240ms; --t-sheet: 420ms; --t-sky: 900ms; --t-rise: 2400ms;
+  --ease: cubic-bezier(.2, .7, .2, 1); --ease-soft: cubic-bezier(.16, 1, .3, 1); --ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --gut: 1.5rem; --bar-h: 4rem;
+  --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
+  --shx: 0px;
+}
+:root[data-ink="night"] {
+  --sheet: #0F1838; --sheet-2: #172248; --ink: #F1ECE0; --ink-2: #B4B9CF;
+  --rule: rgba(241, 236, 224, .16); --rule-2: rgba(241, 236, 224, .32);
+  --sun: #F7934E; --ember: #F7934E; --done: #8D94B0; --on-ink: #0F1838;
+}
+@media (prefers-contrast: more) {
+  :root { --rule: rgba(19, 31, 68, .4); --ink-2: #131F44; }
+  :root[data-ink="night"] { --rule: rgba(241, 236, 224, .4); --ink-2: #F1ECE0; }
+}
+html { font-size: calc(16px * var(--z, 1)); }
+html[data-size="S"] { font-size: calc(14.72px * var(--z, 1)); }
+html[data-size="L"] { font-size: calc(17.92px * var(--z, 1)); }
+html[data-size="XL"] { font-size: calc(20px * var(--z, 1)); }
+@media (min-width: 1700px) { :root { --z: 1.125; } }
+@media (min-width: 768px) { :root { --gut: 2.5rem; } }
+@media (min-width: 1100px) { :root { --gut: 3.5rem; } }

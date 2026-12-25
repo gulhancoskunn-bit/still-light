@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-ink="night" data-place="today">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Still Light</title>
+<meta name="description" content="A planner that shows you the day you have left.">
+<meta name="theme-color" content="#0E1734">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Still Light">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-180.png">
+<link rel="preload" href="fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>html{background:#0E1734}body{margin:0}#app{opacity:0;transition:opacity .5s ease}.ready #app{opacity:1}.still #app{transition:none}noscript{display:block;padding:3rem 1.5rem;color:#F1ECE0;font:500 1rem/1.5 system-ui,sans-serif}</style>
+<script>
+/* If a file fails on a weak signal: note it here, then the script at the end of the page retries once and, failing that, says so. */
+window.__slFail=[];addEventListener('error',function(e){var t=e.target;if(t&&(t.tagName==='SCRIPT'||(t.tagName==='LINK'&&t.rel==='stylesheet')))window.__slFail.push(t.src||t.href)},true);
+</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<noscript>Still Light needs JavaScript to run. Nothing is sent anywhere; it all stays on this device.</noscript>
+<div id="app">
+  <div id="sky">
+    <div class="sky-bg"></div><div class="grain"></div>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="moon" aria-hidden="true"></div>
+    <svg id="arc" aria-hidden="true" focusable="false"></svg>
+    <button id="sun" role="slider" aria-label="The sun. Drag, or use the arrow keys, to look at another hour." aria-orientation="horizontal"></button>
+    <div class="sky-head"><button class="mark" data-act="go" data-to="settings" aria-label="Still Light. Settings">Still<i>Light</i></button><div class="sky-right" id="sky-right"></div></div>
+    <div class="sentence" id="sentence" aria-live="off"></div>
+  </div>
+  <div id="band" data-act="go" data-to="today" role="link" tabindex="0" aria-label="Today"><span class="bt">Still <i>Light</i></span><span class="bl"></span><div class="hz"></div><div class="dot"></div></div>
+  <main id="sheet"><nav class="topnav" id="topnav" aria-label="Places"></nav><div class="page" id="page"></div></main>
+  <nav id="bar" aria-label="Places"></nav>
+  <button class="cap cap-float" data-act="capture" aria-label="Put something down"></button><span class="cap-hint-key" aria-hidden="true">N</span>
+  <div id="layers"></div>
+  <div id="toast" role="status"></div>
+  <div id="live" class="sr" aria-live="polite"></div>
+</div>
+<script src="js/strings.js"></script>
+<script src="js/core.js"></script>
+<script src="data/lexicon.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/arc.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/today.js"></script>
+<script src="js/focus.js"></script>
+<script src="js/days.js"></script>
+<script src="js/keep.js"></script>
+<script src="js/money.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function(){
+  var K='sl.retry',d=document,box=null,t0=Date.now();
+  function get(){try{return sessionStorage.getItem(K)}catch(e){return 'x'}}
+  function set(v){try{v?sessionStorage.setItem(K,v):sessionStorage.removeItem(K);return true}catch(e){return false}}
+  function ok(){return d.documentElement.classList.contains('ready')&&!window.__slFail.length}
+  function show(){
+    if(box)return;box=d.createElement('div');box.id='loadfail';box.setAttribute('role','alert');
+    box.style.cssText='position:fixed;inset:0;z-index:999;background:#0E1734;color:#F1ECE0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2rem 1.5rem;font:500 1rem/1.5 system-ui,-apple-system,sans-serif';
+    var h=d.createElement('p');h.textContent='Still Light did not finish loading.';h.style.cssText='font:400 1.75rem/1.2 Georgia,serif;margin:0 0 .75rem';
+    var p=d.createElement('p');p.textContent='The connection may be weak. Nothing you wrote is lost.';p.style.cssText='margin:0 0 1.5rem;opacity:.9;max-width:26rem';
+    var b=d.createElement('button');b.type='button';b.textContent='Try again';b.style.cssText='font:600 1rem/1 system-ui,-apple-system,sans-serif;color:#0E1734;background:#F7934E;border:0;border-radius:999px;min-height:48px;padding:0 1.5rem;cursor:pointer';
+    b.onclick=function(){set('');location.reload()};box.appendChild(h);box.appendChild(p);box.appendChild(b);d.body.appendChild(box);
+  }
+  function fail(){if(!get()&&set('1')){location.reload();return}show()}
+  function check(){
+    if(ok()){set('');if(box){box.remove();box=null}return}
+    if(window.__slFail.length){fail();return}
+    if(Date.now()-t0>9000){show()}
+    setTimeout(check,500);
+  }
+  if(d.readyState==='complete')setTimeout(check,300);else addEventListener('load',function(){setTimeout(check,300)});
+})();
+</script>
+</body>
+</html>
