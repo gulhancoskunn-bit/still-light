@@ -51,7 +51,7 @@
       SL.layer.open({
         cls: 'tall from-sky', label: t('cap.title'),
         render: function () {
-          var c = cap.ctx, where = c.at ? t('cap.at', { time: SL.fmtTime(c.at), day: SL.dayWords(c.day || SL.today()).toLowerCase() }) : '';
+          var c = cap.ctx, where = c.at ? t('cap.at', { time: SL.fmtTime(c.at), day: SL.dayWordsIn(c.day || SL.today()) }) : '';
           return h`<div class="layer-top"><h2 class="layer-title">${t('cap.title')}</h2><button class="tbtn quiet" data-act="layerClose"><u>${t('close')}</u></button></div>
             ${where ? h`<p class="meta" style="padding-bottom:.5rem">${where}</p>` : ''}
             <textarea id="cap-field" class="cap-field" rows="3" data-fk="cap" data-oninput="capInput" data-onkeydown="capKey" placeholder="${t('cap.ph')}" aria-label="${t('cap.title')}" autofocus autocapitalize="sentences" maxlength="2000">${cap.ctx.q || draftGet()}</textarea>
@@ -267,7 +267,7 @@
       <h2 class="word">${t('set.backup')}</h2>
       <p class="note-line">${t('set.backup.say')}</p>
       <div class="btns"><button class="tbtn" data-act="backupSave"><u>${t('set.backup.save')}</u></button><label class="tbtn" style="cursor:pointer"><u>${t('set.backup.open')}</u><input type="file" accept=".json,application/json" class="sr" data-onchange="backupOpen"></label></div>
-      <p class="meta" style="white-space:normal">${s.lastBackup ? t('set.backup.last', { day: SL.dayWords(s.lastBackup).toLowerCase() }) : t('set.backup.never')}</p>
+      <p class="meta" style="white-space:normal">${s.lastBackup ? t('set.backup.last', { day: SL.dayWordsIn(s.lastBackup) }) : t('set.backup.never')}</p>
       <h2 class="word">${t('set.examples')}</h2>
       <div class="btns">${hasEx ? h`<button class="tbtn" data-act="exClear"><u>${t('set.ex.clear')}</u></button>` : h`<button class="tbtn" data-act="exLoad"><u>${t('set.ex.load')}</u></button>`}</div>
       <h2 class="word">${t('set.more')}</h2>

@@ -1,5 +1,5 @@
 /* Still Light · service worker. Cache-first shell, refreshed in the background. Bump CACHE on every release. */
-var CACHE = 'still-light-1.0.1';
+var CACHE = 'still-light-1.0.2';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/tokens.css', 'css/app.css',
   'js/strings.js', 'js/core.js', 'data/lexicon.js', 'js/sky.js', 'js/ui.js', 'js/arc.js', 'js/stars.js', 'js/parser.js', 'js/sound.js',
   'js/today.js', 'js/focus.js', 'js/days.js', 'js/keep.js', 'js/money.js', 'js/extras.js', 'js/sample.js', 'js/app.js',

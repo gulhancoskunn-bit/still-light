@@ -3,7 +3,7 @@
   'use strict';
   var SL = window.SL = window.SL || {};
   var qs = new URLSearchParams(location.search);
-  SL.VERSION = '1.0.1';
+  SL.VERSION = '1.0.2';
   SL.q = function (k) { return qs.get(k); };
   SL.demo = qs.get('demo') === '1';
   SL.frozen = !!qs.get('now');
@@ -82,6 +82,8 @@
     if (n < -1 && n > -7) return SL.dayName(k);
     return SL.monthDayShort(k);
   };
+  /* inside a sentence: today, tomorrow and yesterday go lower case; weekday and month names keep their capital */
+  SL.dayWordsIn = function (k) { return Math.abs(SL.diffDays(SL.today(), k)) < 2 ? SL.dayWords(k).toLowerCase() : SL.dayWords(k); };
   SL.agoWords = function (iso) {
     var k = SL.key(new Date(iso)), n = SL.diffDays(k, SL.key(SL.now()));
     if (n <= 0) return SL.t('today').toLowerCase(); if (n === 1) return SL.t('yesterday').toLowerCase();
